@@ -9,11 +9,12 @@ $hostname\
 
 $conda\
 
-$git_branch\
-$git_state\
-$git_status\
+($git_branch\
 $git_commit\
-$git_metrics\
+$git_state\
+([ ](bg:prev_bg)$git_status)\
+([ ](bg:prev_bg)$git_metrics)\
+[](fg:prev_bg))\
 ${custom.git_pr}\
 
 $rlang\
@@ -53,7 +54,9 @@ colour_green = '#8DC63F'
 colour_teal = '#00B7C6'
 colour_orange = '#F47920'
 colour_purple = '#7A52C7'
+colour_purple_mid = '#6642AC'
 colour_purple_dark = '#55379A'
+colour_plum = '#8E44AD'
 
 [character]
 disabled = false
@@ -116,29 +119,42 @@ gh api graphql --cache 5m -F owner='{owner}' -F repo='{repo}' -f branch="$branch
 when = true
 require_repo = true
 shell = ["sh"]
-style = "bg:colour_purple_dark fg:colour_text"
-format = '( [](fg:colour_purple_dark)[$output]($style)[](fg:colour_purple_dark))'
+style = "bg:colour_plum fg:colour_text"
+format = '( [](fg:colour_plum)[$output]($style)[](fg:colour_plum))'
 
 [git_commit]
 tag_symbol = ' '
 tag_disabled = false
 only_detached = true
 style = "bg:colour_purple fg:colour_text"
-format = '[\($hash $tag\)]($style)'
+format = '[ \($hash( $tag)\)]($style)'
 
 [git_metrics]
-added_style = "bg:colour_purple fg:colour_success_light"
-deleted_style = "bg:colour_purple fg:colour_failure_light"
-format = '([ +$added]($added_style))([ -$deleted]($deleted_style))[](fg:colour_purple)'
+added_style = "bg:colour_purple_dark fg:colour_success_light"
+deleted_style = "bg:colour_purple_dark fg:colour_failure_light"
+format = '([ +$added]($added_style))([ -$deleted]($deleted_style))'
 disabled = false
 
 [git_state]
 style = "bold bg:colour_purple fg:colour_text"
 format = '([ $state( $progress_current/$progress_total)]($style))'
 
+# Staged changes are green, unstaged changes are red
+# The branch, status and metrics sections get darker, see prev_bg in the main format
 [git_status]
-style = "bg:colour_purple fg:colour_text"
-format = '([ \[$all_status$ahead_behind\]]($style))'
+conflicted = '[ =$count](bold bg:colour_purple_mid fg:colour_failure_light)'
+stashed = '[ \$$count](bg:colour_purple_mid fg:colour_text)'
+staged = '[ +$count](bg:colour_purple_mid fg:colour_success_light)'
+renamed = '[ »$count](bg:colour_purple_mid fg:colour_success_light)'
+index_deleted = '[ ✘$count](bg:colour_purple_mid fg:colour_success_light)'
+modified = '[ !$count](bg:colour_purple_mid fg:colour_failure_light)'
+worktree_deleted = '[ ✘$count](bg:colour_purple_mid fg:colour_failure_light)'
+worktree_typechanged = '[ ~$count](bg:colour_purple_mid fg:colour_failure_light)'
+untracked = '[ ?$count](bg:colour_purple_mid fg:colour_text)'
+ahead = '[ ⇡$count](bg:colour_purple_mid fg:colour_text)'
+behind = '[ ⇣$count](bg:colour_purple_mid fg:colour_text)'
+diverged = '[ ⇡$ahead_count⇣$behind_count](bg:colour_purple_mid fg:colour_text)'
+format = '$conflicted$stashed$staged$renamed$index_deleted$modified$worktree_deleted$worktree_typechanged$untracked$ahead_behind'
 
 [hostname]
 ssh_only = false
