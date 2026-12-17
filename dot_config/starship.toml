@@ -10,6 +10,7 @@ $hostname\
 $conda\
 $pixi\
 $mise\
+${custom.task_runner}\
 
 ($git_branch\
 $git_commit\
@@ -225,6 +226,29 @@ healthy_symbol = ""
 unhealthy_symbol = " !"
 style = "bg:colour_lightgrey fg:colour_text"
 format = '[ ](fg:colour_lightgrey)[$symbol$health]($style)[](fg:colour_lightgrey)'
+
+# J for just (it has no icon) and the makefile icon for make
+# just also finds a justfile in parent directories, so look for one up to the repository root
+[custom.task_runner]
+description = "Task runners used by the project"
+command = '''
+dir=$PWD
+while :; do
+  for file in justfile Justfile .justfile; do
+    [ -f "$dir/$file" ] && runners=J && break 2
+  done
+  { [ -e "$dir/.git" ] || [ -z "$dir" ]; } && break
+  dir=${dir%/*}
+done
+for file in GNUmakefile makefile Makefile; do
+  [ -f "$file" ] && runners="${runners:+$runners }" && break
+done
+echo "$runners"
+'''
+when = true
+shell = ["sh"]
+style = "bg:colour_lightgrey fg:colour_text"
+format = '([ ](fg:colour_lightgrey)[$output]($style)[](fg:colour_lightgrey))'
 
 # Only shown in an activated environment, the conda module is hidden in pixi environments
 [pixi]
