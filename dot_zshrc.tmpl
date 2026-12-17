@@ -32,6 +32,10 @@ export PATH="$HOME/.local/bin:$PATH"
 if command -v direnv >/dev/null 2>&1; then
     eval "$(direnv hook zsh)"
 fi
+## mise
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
+fi
 
 {{- $miniforge := joinPath .chezmoi.homeDir "miniforge3" }}
 {{- if stat $miniforge }}
