@@ -251,6 +251,11 @@ sigint_symbol = ""
 signal_symbol = "󱐌"
 style = "bg:colour_failure fg:colour_text"
 format = '[](fg:colour_failure)[$symbol $status( $common_meaning)( $signal_name)( $maybe_int)]($style)[](fg:colour_failure) '
+# Show the status of each command in a pipeline if any of them failed
+pipestatus = true
+pipestatus_separator = "|"
+pipestatus_segment_format = "$status"
+pipestatus_format = '[](fg:colour_failure)[($symbol )$pipestatus( $common_meaning)( $signal_name)]($style)[](fg:colour_failure) '
 
 [sudo]
 disabled = false
