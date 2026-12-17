@@ -10,7 +10,6 @@
   autocrlf = input
   compression = 9
   excludesfile = ~/.gitignore_global
-  filemode = false
   editor = vim
   whitespace = fix,blank-at-eol,space-before-tab,blank-at-eof,cr-at-eol,tab-in-indent
   pager = diff-so-fancy | less --tabs=4 -RF
@@ -24,30 +23,13 @@
   # Show all aliases
   aliases = !git config --list | grep 'alias\\.' | sed 's/alias\\.\\([^=]*\\)=\\(.*\\)/\\1\\ \t => \\2/' | sort
   # Amend commit
-  amend = !git log -n 1 --pretty=tformat:%s%n%n%b | git commit -F - --amend
+  amend = commit --amend --no-edit
+  # Update the current branch from the default branch on origin
+  update = !git fetch origin && git rebase origin/HEAD
   # Unstage changes
   unstage = reset HEAD --
   # Pretty log with tree
   graph = !git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
-
-  # Stacked branches from https://andrewlock.net/pushing-a-whole-stack-of-branches-with-a-single-git-command/
-  # Replaced by gh stack
-
-  # Get the default branch
-  # default-branch = "!git symbolic-ref refs/remotes/origin/HEAD | sed 's@^refs/remotes/origin/@@'"
-  # Get the merge base commit with the default branch on origin
-  # merge-base-origin ="!f() { git merge-base ${1-HEAD} origin/$(git default-branch); };f "
-  # Show the current branch stack
-  # stack = "!f() { \
-  #  BRANCH=${1-HEAD}; \
-  #  MERGE_BASE=$(git merge-base-origin $BRANCH); \
-  #   git log --decorate-refs=refs/heads --simplify-by-decoration --pretty=format:\"%(decorate:prefix=,suffix=,tag=,separator=%n)\" $MERGE_BASE..$BRANCH; \
-  # };f "
-  # Push the current branch stack. Give a branch name to push up to that branch.
-  # push-stack = "!f() { \
-  #   BRANCH=${1-HEAD}; \
-  #   git stack $BRANCH | xargs -I {} git push --force-with-lease origin {}; \
-  # };f "
 
   # My aliases
   ls = !git log --graph --date=relative --abbrev-commit -n 10 --pretty=format:'%C(yellow)%h%Creset -%Cred%d%Creset %s %C(bold blue)<%an>%Creset %Cgreen(%cr)%Creset'
@@ -90,16 +72,27 @@
 [interactive]
   diffFilter = diff-so-fancy --patch
 
+[fetch]
+  prune = true
+
 [push]
   default = simple
+  autoSetupRemote = true
+
+[branch]
+  sort = -committerdate
+
+[diff]
+  algorithm = histogram
 
 [merge]
   log = true
-  ff = false
   tool = vimdiff
+  conflictStyle = zdiff3
 
 [rebase]
   updateRefs = true
+  autoStash = true
 
 [rerere]
   enabled = 1
