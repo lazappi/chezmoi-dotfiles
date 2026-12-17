@@ -13,6 +13,7 @@ $git_branch\
 $git_status\
 $git_commit\
 $git_metrics\
+${custom.git_pr}\
 
 $rlang\
 $python\
@@ -32,6 +33,9 @@ $character"""
 # Newline between prompts
 add_newline = false
 
+# Allow time for the PR lookup in custom.git_pr (default is 500)
+command_timeout = 1000
+
 palette = 'themes'
 
 [palettes.themes]
@@ -48,6 +52,7 @@ colour_green = '#8DC63F'
 colour_teal = '#00B7C6'
 colour_orange = '#F47920'
 colour_purple = '#7A52C7'
+colour_purple_dark = '#55379A'
 
 [character]
 disabled = false
@@ -83,6 +88,35 @@ read_only = "󰌾"
 symbol = ""
 style = "bg:colour_purple fg:colour_text"
 format = '[ ](fg:colour_purple)[$symbol $branch(:$remote_name)(/$remote_branch)]($style)'
+
+# PR for the current branch, gh caches the response so most prompts don't wait for GitHub
+# If there are several PRs for a branch an open one is preferred, then the newest
+[custom.git_pr]
+description = "GitHub PR for the current branch"
+command = '''
+branch=$(git symbolic-ref --quiet --short HEAD) || exit 0
+case "$branch" in main|master) exit 0 ;; esac
+gh api graphql --cache 5m -F owner='{owner}' -F repo='{repo}' -f branch="$branch" -f query='
+  query($owner: String!, $repo: String!, $branch: String!) {
+    repository(owner: $owner, name: $repo) {
+      pullRequests(headRefName: $branch, first: 20, orderBy: {field: CREATED_AT, direction: DESC}) {
+        nodes { number url state isDraft }
+      }
+    }
+  }' --jq '
+  .data.repository.pullRequests.nodes
+  | (map(select(.state == "OPEN")) + .)[0] // empty
+  | (if .state == "MERGED" then ""
+     elif .state == "CLOSED" then ""
+     elif .isDraft then ""
+     else "" end) as $symbol
+  | "\($symbol) \u001b]8;;\(.url)\u001b\\#\(.number)\u001b]8;;\u001b\\"' 2>/dev/null
+'''
+when = true
+require_repo = true
+shell = ["sh"]
+style = "bg:colour_purple_dark fg:colour_text"
+format = '( [](fg:colour_purple_dark)[$output]($style)[](fg:colour_purple_dark))'
 
 [git_commit]
 tag_symbol = ' '
