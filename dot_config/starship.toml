@@ -32,6 +32,7 @@ $time\
 
 $cmd_duration\
 $status\
+$jobs\
 $sudo\
 $character"""
 
@@ -93,6 +94,7 @@ read_only = "󰌾"
 
 [git_branch]
 symbol = ""
+truncation_length = 30
 style = "bg:colour_purple fg:colour_text"
 format = '[ ](fg:colour_purple)[$symbol $branch(:$remote_name)(/$remote_branch)]($style)'
 
@@ -160,10 +162,16 @@ diverged = '[ ⇡$ahead_count⇣$behind_count](bg:colour_purple_mid fg:colour_te
 format = '$conflicted$stashed$staged$renamed$index_deleted$modified$worktree_deleted$worktree_typechanged$untracked$ahead_behind'
 
 [hostname]
-ssh_only = false
+ssh_only = true
 ssh_symbol = " "
 style = "bg:colour_orange fg:colour_text"
 format = '[@$hostname$ssh_symbol]($style)'
+
+[jobs]
+symbol = ""
+number_threshold = 1
+style = "bg:colour_lightgrey fg:colour_text"
+format = '[](fg:colour_lightgrey)[$symbol $number]($style)[](fg:colour_lightgrey) '
 
 [line_break]
 disabled = false
