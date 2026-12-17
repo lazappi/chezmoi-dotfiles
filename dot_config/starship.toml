@@ -8,6 +8,7 @@ $hostname\
 [](fg:colour_orange)\
 
 $conda\
+$pixi\
 
 ($git_branch\
 $git_commit\
@@ -214,6 +215,13 @@ Ubuntu = " "
 Unknown = " "
 Void = " "
 Windows = "󰍲 "
+
+# Only shown in an activated environment, the conda module is hidden in pixi environments
+[pixi]
+symbol = ""
+show_default_environment = false
+style = "bg:colour_teal fg:colour_text"
+format = '([ ](fg:colour_teal)[$symbol $project_name( \($environment\))]($style)[](fg:colour_teal))'
 
 [python]
 symbol = ""

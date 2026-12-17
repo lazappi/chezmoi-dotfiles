@@ -1,0 +1,3 @@
+# Starship shows the pixi environment so pixi does not need to change the prompt
+[shell]
+change-ps1 = false
