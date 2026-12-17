@@ -225,6 +225,8 @@ format = '([ ](fg:colour_teal)[$symbol $project_name( \($environment\))]($sty
 
 [python]
 symbol = ""
+# Show the parent directory instead of these names
+generic_venv_names = [".venv", "venv"]
 style = "bg:colour_green fg:colour_text"
 format = ' [](fg:colour_green)[$symbol $pyenv_prefix($version)( \($virtualenv\))]($style)[](fg:colour_green)'
 
