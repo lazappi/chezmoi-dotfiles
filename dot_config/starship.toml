@@ -10,6 +10,7 @@ $hostname\
 $conda\
 
 $git_branch\
+$git_state\
 $git_status\
 $git_commit\
 $git_metrics\
@@ -130,6 +131,10 @@ added_style = "bg:colour_purple fg:colour_success_light"
 deleted_style = "bg:colour_purple fg:colour_failure_light"
 format = '([ +$added]($added_style))([ -$deleted]($deleted_style))[](fg:colour_purple)'
 disabled = false
+
+[git_state]
+style = "bold bg:colour_purple fg:colour_text"
+format = '([ $state( $progress_current/$progress_total)]($style))'
 
 [git_status]
 style = "bg:colour_purple fg:colour_text"
