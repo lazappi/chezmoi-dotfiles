@@ -9,6 +9,7 @@ $hostname\
 
 $conda\
 $pixi\
+$mise\
 
 ($git_branch\
 $git_commit\
@@ -215,6 +216,15 @@ Ubuntu = " "
 Unknown = " "
 Void = " "
 Windows = "󰍲 "
+
+# Only shown in projects with a mise config, ! means that mise doctor found a problem
+[mise]
+disabled = false
+symbol = "󰭼"
+healthy_symbol = ""
+unhealthy_symbol = " !"
+style = "bg:colour_lightgrey fg:colour_text"
+format = '[ ](fg:colour_lightgrey)[$symbol$health]($style)[](fg:colour_lightgrey)'
 
 # Only shown in an activated environment, the conda module is hidden in pixi environments
 [pixi]
